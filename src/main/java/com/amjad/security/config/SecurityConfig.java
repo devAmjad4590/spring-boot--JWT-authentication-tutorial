@@ -22,13 +22,13 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())  // Disable CSRF for stateless JWT APIs
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()  // Public endpoints (register, login)
+                        .requestMatchers("/api/v1/auth/**").permitAll()  // Public endpoints (register, login)
                         .anyRequest().authenticated()  // All other requests need authentication
                 )
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)  // Stateless sessions for JWT
                 )
-                .authenticationProvider(authenticationProvider)
+                .authenticationProvider(authenticationProvider) // setting up the authenticationprovider set up in the SecurityConfig
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);  // Add JWT filter
 
         return http.build();
